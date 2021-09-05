@@ -10,27 +10,27 @@
 
 下面是依赖的软件环境，请确定系统中已经安装成功
 
--   [npm](https://nodejs.org/zh-cn/)
--   [yarn](https://classic.yarnpkg.com/en/docs/install/#mac-stable)
--   [python](https://www.python.org/downloads/)
--   [neovim](https://github.com/neovim/neovim/wiki/Installing-Neovim)
--   [vim-plug](https://github.com/junegunn/vim-plug)
--   [ranger](https://ranger.github.io/)
+- [npm](https://nodejs.org/zh-cn/)
+- [yarn](https://classic.yarnpkg.com/en/docs/install/#mac-stable)
+- [python](https://www.python.org/downloads/)
+- [neovim](https://github.com/neovim/neovim/wiki/Installing-Neovim)
+- [vim-plug](https://github.com/junegunn/vim-plug)
+- [ranger](https://ranger.github.io/)
 
 首先安装环境需要的软件
 
 ```
 # mac
-brew install node python3 yarn ranger
+brew install node python3 yarn ranger python-pip
 
 # manjaro
-sudo pacman -Sy node python3 yarn ranger
+sudo pacman -Sy node python3 yarn ranger python-pip
 
 # ubuntu
-sudo apt install node python3 yarn ranger
+sudo apt install node python3 yarn ranger python-pip
 
 # centos
-sudo yum install node python3 yarn ranger
+sudo yum install node python3 yarn ranger python-pip
 ```
 
 然后安装 neovim 需要软件包
@@ -91,9 +91,7 @@ git clone https://gitee.com/houdunwang/nvim.git ~/.config/nvim
 打开 nvim 执行以下命令安装 coc 扩展
 
 ```
-CocInstall coc-css coc-explorer coc-html coc-snippets coc-ember coc-json coc-emmet coc-phpls coc-tsserver coc-eslint coc-highlight
-
-CocInstall coc-prettier coc-vetur coc-git coc-svg coc-phpls coc-eslint coc-tailwindcss coc-fzf-preview coc-tabnine coc-fzf-preview
+CocInstall coc-css coc-explorer coc-html coc-snippets coc-ember coc-json coc-emmet coc-tsserver coc-highlight coc-prettier coc-vetur coc-git coc-svg coc-phpls coc-eslint coc-tailwindcss coc-fzf-preview coc-tabnine
 
 CocCommand eslint.showOutputChannel
 ```
