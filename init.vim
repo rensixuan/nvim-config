@@ -12,15 +12,18 @@ colorscheme deus
 set background=dark
 set termguicolors
 let $NVIM_TUI_ENABLE_TRUE_COLOR=1
-let g:airline_theme='one'
+"let g:airline_theme='one'
+
+"编码
+set fileencodings=ucs-bom,utf-8,utf-16,gbk,latin1,gb2312,cp936
+set fencs=utf-8,GB18030,ucs-bom,default,latin1
+set termencoding=utf-8
 
 "显示行号
 set number
 
 " 自动刷新浏览器
 let g:bracey_eval_on_save = 1
-"let g:python_host_prog = '/usr/bin/python3'
-"let g:python3_host_prog = '/usr/local/bin/python3.9'
 " sneak 插件
 let g:sneak#label = 1
 
@@ -36,24 +39,8 @@ endif
 "======================vim-easymotion==================
 "两个字符快速跳转
 nmap s <Plug>(easymotion-s2)
-" 向下搜索也是两个字符
-"nmap t <Plug>(easymotion-t2)
-map  / <Plug>(easymotion-sn)
-omap / <Plug>(easymotion-tn)
-
-map  n <Plug>(easymotion-next)
-map  N <Plug>(easymotion-prev)
-
-map <Leader>l <Plug>(easymotion-lineforward)
-map <Leader>j <Plug>(easymotion-j)
-map <Leader>k <Plug>(easymotion-k)
-map <Leader>h <Plug>(easymotion-linebackward)
 
 let g:EasyMotion_startofline = 0 " keep cursor column when JK motion
-
-"共享剪贴板
-"set clipboard+=unnamed
-set clipboard+=unnamedplus
 
 "当前行下划线
 set cursorline
@@ -76,23 +63,18 @@ highlight Normal guibg=NONE ctermbg=None
 "状态栏显示方式 0:不显示 1:多窗口显示 2:始终显示
 set laststatus=2
 
-"开启鼠标
-set mouse=a
+"禁用鼠标
+set mouse=""
 
 "tab数量
-set ts=2
-"set tabstop=2
+set ts=4
+set tabstop=4
+set shiftwidth=4
 
 syntax on
 
-"相对行号
-set relativenumber
-
 "滚动时距离底部有6行
 set scrolloff=6
-
-"当前行下划线
-"set cursorline
 
 "换行
 set wrap
@@ -111,7 +93,7 @@ noremap <LEADER><CR> :nohlsearch<CR>
 
 " 保存
 imap <C-s> <Esc>:w<CR>a
-map <C-s> :w<CR>
+map S :w<CR>
 
 " Bracey插件，b新浏览器
 map br :BraceyReload<CR>
@@ -139,16 +121,19 @@ map <LEADER>sc :set spell!<CR>
 imap <C-e> <Esc><C-^>
 nmap <C-e> <C-^>
 
-"让s键失效
-"map s :w<nop>
-
+"让s建失效
+map s <nop>
 "保存文件
-" map s  :w<CR>
-" imap <C-s> <Esc>:w<CR>
+map S :w<CR>
+"退出文件
+map Q :q<CR>
+"生效vim配置
+map R :source $MYVIMRC<CR>
 
-"退出
-"map qq :q<CR>
-"imap qq <Esc>:q<CR>
+"taglist打开关闭
+noremap go :TlistOpen<CR>
+noremap gc :TlistClose<CR>
+noremap tt :TagbarOpenAutoClose<CR>
 
 "进入命令模式
 nmap , :
@@ -156,157 +141,190 @@ nmap , :
 "返回普通模式
 imap jj <Esc>
 
-"快速跳转行
-nmap J 5j
-nmap K 5k
+"查找光标所在的word
+nnoremap ff *
+
+"上下左右键位变换
+noremap i k
+noremap k j
+noremap j h
+noremap h i
+noremap H I
+noremap K 5j
+noremap I 5k
+noremap J 5h
+noremap L 5l
 
 "重新加载配置文件
 map <LEADER>rc :source ~/.config/nvim/init.vim<CR>
 
+map <LEADER> ch
 "向左分屏
-nmap sl :set splitright<CR>:vsplit<CR>
+nmap sd :set splitright<CR>:vsplit<CR>
 "向右分屏
-nmap sh :set nosplitright<CR>:vsplit<CR>
+nmap sa :set nosplitright<CR>:vsplit<CR>
 "向上分屏
-nmap sk :set nosplitbelow<CR>:split<CR>
+nmap se :set nosplitbelow<CR>:split<CR>
 "向下分屏
-nmap sj :set splitbelow<CR>:split<CR>
+nmap sc :set splitbelow<CR>:split<CR>
 "切换为水平分屏
-map sV <C-w>t<C-w>H
+map sV <C-w>t <C-w>H
 "切换为垂直分屏
-map sH <C-w>t<C-w>K
+map sH <C-w>t <C-w>K
 "移动到上面窗口
-nmap <LEADER>k <C-w>k
+map ai <C-w>k
 "移动到下面窗口
-nmap <LEADER>j <C-w>j
+map ak <C-w>j
 "移动到左边窗口
-nmap <LEADER>h <C-w>h
+map aj <C-w>h
 "移动到右边窗口
-nmap <LEADER>l <C-w>l
+map al <C-w>l
 "窗口缩放
-map _ :res -5<CR>
-map + :res +5<CR>
-map - :vertical :res-5<CR>
-map = :vertical :res+5<CR>
-
+map <left> :vertical resize-5<CR>
+map <right> :vertical resize+5<CR>
+map <up> :res-5<CR>
+map <down> :res+5<CR>
 "创建标签
-map tt :tabe<CR>
+map te :tabe<CR>
 "向前跳标签
-map tj :-tabnext<CR>
+map t- :tabp<CR>
 "向后跳标签
-map tk :+tabnext<CR>
+map t= :tabn<CR>
 "资源管理器
-nmap ge :CocCommand explorer <CR>
+"nmap ge :CocCommand explorer <CR>
 
 "perttier
 command! -nargs=0 Prettier :CocCommand prettier.formatFile
-
-"搜索项目文件
-nmap fp :CocCommand fzf-preview.ProjectFiles<CR>
-"显示Buffers文件
-nmap fb :CocCommand fzf-preview.Buffers<CR>
-"显示文件GIT状态
-nmap fg :CocCommand fzf-preview.GitStatus<CR>
 
 "当前目录文件
 map <silent>rc :RangerOpenCurrentDir<CR>
 "项目目录文件
 map <silent>rp :RangerOpenProjectRootDir<CR>
 
+map ee gD<C-o>
+map rr vhw
 
-"============Yggdroot/LeaderF============
-"弹窗显示结果
-let g:Lf_WindowPosition = 'popup'
+let Tlist_Use_Right_Window=1
+let Tlist_File_Fold_Auto_Close=1
 
 "============vim-airline============
 "显示tab和buffer
 "let g:airline#extensions#tabline#enabled = 1
 "airline风格主题
-let g:airline_theme='molokai'
+"let g:airline_theme='molokai'
 
-"============stephpy/vim-php-cs-fixer============
-" let g:php_cs_fixer_level = "symfony"
-" let g:php_cs_fixer_config = "default"
-" let g:php_cs_fixer_config_file = '.php_cs' " options: --config
-" let g:php_cs_fixer_php_path = "php"               " Path to PHP
-" let g:php_cs_fixer_enable_default_mapping = 1     " Enable the mapping by default (<leader>pcd)
-" let g:php_cs_fixer_dry_run = 0                    " Call command with dry-run option
-" let g:php_cs_fixer_verbose = 0                    " Return the output of command if 1, else an inline information.
-" autocmd BufWritePost *.php silent! call PhpCsFixerFixFile()
-
-
-"============插件列表============
-call plug#begin('~/.vim/plugged')
+"===========插件列表==================
+call plug#begin('~/.config/nvim/plugged')
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
-Plug 'mhinz/vim-startify'
-Plug 'Yggdroot/LeaderF', { 'do': ':LeaderfInstallCExtension' }
-Plug 'ap/vim-css-color'
+Plug 'preservim/nerdcommenter'
 Plug 'vim-airline/vim-airline'
-Plug 'vim-airline/vim-airline-themes'
-Plug 'gcmt/wildfire.vim'
-Plug 'tpope/vim-surround'
 
-"代码错误提示
-"Plug 'dense-analysis/ale'
-"Plug 'stephpy/vim-php-cs-fixer'
-Plug 'preservim/nerdcommenter'
-Plug 'wakatime/vim-wakatime'
-"Plug 'SirVer/ultisnips'
-"Plug 'honza/vim-snippets'
-Plug 'jiangmiao/auto-pairs'
+" File navigation
+Plug 'scrooloose/nerdtree', { 'on': 'NERDTreeToggle' }
+" Taglist
+Plug 'majutsushi/tagbar', { 'on': 'TagbarOpenAutoClose' }
+" Auto Complete
+Plug 'Shougo/neocomplcache.vim'
+" Other visual enhancement
+Plug 'itchyny/vim-cursorword'
 
-"GIT相关
-"Plug 'tpope/vim-fugitive'
-"Plug 'airblade/vim-gitgutter'
-"Plug 'tpope/vim-fugitive'
-"Plug 'junegunn/gv.vim'
+" Python
+Plug 'vim-scripts/indentpython.vim'
+Plug 'tell-k/vim-autopep8'
+"Go
+Plug 'fatih/vim-go', { 'do': ':GoInstallBinaries' }
 
-"laravel插件
-Plug 'tpope/vim-dispatch'
-Plug 'tpope/vim-projectionist'
-"Plug 'roxma/nvim-completion-manager'
-Plug 'noahfrederick/vim-composer'
-Plug 'noahfrederick/vim-laravel'
-Plug 'editorconfig/editorconfig-vim'
-
-"vue相关
-Plug 'leafOfTree/vim-vue-plugin'"
-
-"ranger
-Plug 'rbgrouleff/bclose.vim'
-Plug 'iberianpig/ranger-explorer.vim'
-
-"fzf-preview
-Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
-Plug 'neoclide/coc.nvim', { 'branch': 'release' }
-
-Plug 'kevinhwang91/rnvimr'
-"替换边界符，如引号
-Plug 'easymotion/vim-easymotion'
-
-Plug 'preservim/nerdcommenter'
-
-"liver-server
-Plug 'turbio/bracey.vim'
-
-Plug 'preservim/tagbar'
-
-" 关闭标签
-Plug 'alvan/vim-closetag'
-
-" 同时修改标签名
-Plug 'AndrewRadev/tagalong.vim'
-
-"Plug 'justinmk/vim-sneak'
-
-Plug 'voldikss/vim-floaterm'
-Plug 'ryanoasis/vim-devicons'
-
-Plug 'dracula/vim', { 'as': 'dracula' } 
-
+"format
+Plug 'Raimondi/delimitMate'
+Plug 'rhysd/vim-clang-format'
+"search
+Plug 'rking/ag.vim'
+"others
+Plug 'kien/ctrlp.vim'
 call plug#end()
 
-let g:bracey_server_allow_remote_connections=1
+"======vim-go============
+let g:go_doc_keywordprg_enabled = 0
+"=====NerdTree===========
+"展示文件所在位置
+map <leader>r :NERDTreeFind<cr>
+"文件列表
+map qq :NERDTreeToggle<CR>
+let NERDTreeMapOpenSplit = ""
+let NERDTreeMapJumpFirstChild = ""
+let NERDTreeMapToggleHidden = ""
+let NERDTreeIgnore = ['\.so','\.o','\.gcno', '\.gcda', '\.gcov']
+"========================
+
+"====cpp code format====
+let g:clang_format#command = 'clang-format'
+nmap <F4> :ClangFormat<cr>
+let g:clang_format#detect_style_file = 0
+
+" majutsushi/tagbar 插件打开关闭快捷键
+
+let g:clang_format#style_options = {
+        \ "Language" : "Cpp",
+        \ "BasedOnStyle" : "Google",
+        \ "AccessModifierOffset" : -3,
+        \ "AlignAfterOpenBracket" : "true",
+        \ "AlignEscapedNewlinesLeft" : "true",
+        \ "AlignConsecutiveAssignments" : "true",
+        \ "AlignOperands" : "true",
+        \ "AlignTrailingComments" : "true",
+        \ "AllowAllParametersOfDeclarationOnNextLine" : "true",
+        \ "AllowShortBlocksOnASingleLine" : "false",
+        \ "AllowShortCaseLabelsOnASingleLine" : "false",
+        \ "AllowShortIfStatementsOnASingleLine" : "true",
+        \ "AllowShortLoopsOnASingleLine" : "true",
+        \ "AllowShortFunctionsOnASingleLine" : "All",
+        \ "AlwaysBreakAfterDefinitionReturnType" : "false",
+        \ "AlwaysBreakTemplateDeclarations" : "true",
+        \ "AlwaysBreakBeforeMultilineStrings" : "true",
+        \ "BreakBeforeBinaryOperators" : "None",
+        \ "BreakBeforeTernaryOperators" : "true",
+        \ "BreakConstructorInitializersBeforeComma" : "false",
+        \ "BinPackParameters" : "true",
+        \ "BinPackArguments" : "true",
+       \ "ColumnLimit" : 100,
+        \ "ConstructorInitializerAllOnOneLineOrOnePerLine" : "true",
+        \ "ConstructorInitializerIndentWidth" : 4,
+        \ "DerivePointerAlignment" : "true",
+        \ "ExperimentalAutoDetectBinPacking" : "false",
+        \ "IndentCaseLabels" : "true",
+        \ "IndentWrappedFunctionNames" : "false",
+        \ "IndentFunctionDeclarationAfterType" : "false",
+        \ "MaxEmptyLinesToKeep" : 1,
+        \ "KeepEmptyLinesAtTheStartOfBlocks" : "false",
+        \ "NamespaceIndentation" : "None",
+        \ "ObjCBlockIndentWidth" : 2,
+        \ "ObjCSpaceAfterProperty" : "false",
+        \ "ObjCSpaceBeforeProtocolList" : "false",
+        \ "PenaltyBreakBeforeFirstCallParameter" : 1,
+        \ "PenaltyBreakComment" : 300,
+        \ "PenaltyBreakString" : 1000,
+        \ "PenaltyBreakFirstLessLess" : 120,
+        \ "PenaltyExcessCharacter" : 1000000,
+        \ "PenaltyReturnTypeOnItsOwnLine" : 200,
+        \ "PointerAlignment" : "Left",
+        \ "SpacesBeforeTrailingComments" : 2,
+        \ "Cpp11BracedListStyle" : "true",
+        \ "Standard" : "Auto",
+        \ "IndentWidth" : 4,
+        \ "TabWidth" : 8,
+        \ "UseTab" : "Never",
+        \ "BreakBeforeBraces" : "Attach",
+        \ "SpacesInParentheses" : "false",
+        \ "SpacesInSquareBrackets" : "false",
+        \ "SpacesInAngles" : "false",
+        \ "SpaceInEmptyParentheses" : "false",
+        \ "SpacesInCStyleCastParentheses" : "false",
+        \ "SpaceAfterCStyleCast" : "false",
+        \ "SpacesInContainerLiterals" : "true",
+        \ "SpaceBeforeAssignmentOperators" : "true",
+        \ "ContinuationIndentWidth" : 4 }
+
+"let g:bracey_server_allow_remote_connections=1
 let g:bracey_server_port=8080
 
 "======= nerdcommenter
@@ -337,11 +355,11 @@ let g:NERDTrimTrailingWhitespace = 1
 " Enable NERDCommenterToggle to check all selected lines is commented or not
 let g:NERDToggleCheckAllLines = 1
 
-" 切换注释
-" map <c-m> <leader>ci
+let g:tagbar_sort = 0
+let g:tagbar_map_show_one_file =0
+"==================================================
 
-"============================COC 配置==========================
-" TextEdit might fail if hidden is not set.
+"=====================coc配置=======================
 set hidden
 
 " Some servers have issues with backup files, see #649.
@@ -371,16 +389,16 @@ endif
 " Use tab for trigger completion with characters ahead and navigate.
 " NOTE: Use command ':verbose imap <tab>' to make sure tab is not mapped by
 " other plugin before putting this into your config.
-inoremap <silent><expr> <TAB>
-      \ pumvisible() ? "\<C-n>" :
-      \ <SID>check_back_space() ? "\<TAB>" :
-      \ coc#refresh()
-inoremap <expr><S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
-
-function! s:check_back_space() abort
-  let col = col('.') - 1
-  return !col || getline('.')[col - 1]  =~# '\s'
-endfunction
+"inoremap <silent><expr> <TAB>
+"      \ pumvisible() ? "\<C-n>" :
+"      \ <SID>check_back_space() ? "\<TAB>" :
+"      \ coc#refresh()
+"inoremap <expr><S-TAB> pumvisible() ? "\<C-p>" : "\<C-h>"
+"
+"function! s:check_back_space() abort
+"  let col = col('.') - 1
+"  return !col || getline('.')[col - 1]  =~# '\s'
+"endfunction
 
 " Use <c-space> to trigger completion.
 if has('nvim')
